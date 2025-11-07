@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Roomify</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Roomify</a>
+    <ul class="nav-links">
+        <li><a href="/rooms.html">View Rooms</a></li>
+        <li><a href="/register.html">Register</a></li>
+    </ul>
+</nav>
+
+<div class="form-container">
+    <h1>Customer Login</h1>
+
+    <div id="error-message-box" class="error-message" style="display: none;">
+        Invalid username or password.
+    </div>
+
+    <!-- Spring Security handles the POST to /login -->
+    <form id="login-form" action="/login" method="POST">
+        <div class="form-group">
+            <label for="username">Username or Phone No</label>
+            <!-- 'username' is the default expected parameter name by Spring Security -->
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <div class="links">
+        <p>Don't have an account? <a href="/register.html">Register here</a></p>
+    </div>
+</div>
+
+<script>
+    // Show error message if the URL contains ?error=true
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('error')) {
+            document.getElementById('error-message-box').style.display = 'block';
+        }
+    });
+</script>
+</body>
+</html>

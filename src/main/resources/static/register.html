@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-R">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Roomify</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Roomify</a>
+    <ul class="nav-links">
+        <li><a href="/rooms.html">View Rooms</a></li>
+        <li><a href="/login.html">Login</a></li>
+    </ul>
+</nav>
+
+<div class="form-container">
+    <h1>Create Account</h1>
+
+    <div id="error-message-box" class="error-message" style="display: none;"></div>
+
+    <form id="register-form">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required minlength="3">
+        </div>
+        <div class="form-group">
+            <label for="phoneNo">Phone Number (10 digits)</label>
+            <input type="tel" id="phoneNo" name="phoneNo" required pattern="[0-9]{10}">
+        </div>
+        <div class="form-group">
+            <label for="emailId">Email</label>
+            <input type="email" id="emailId" name="emailId" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password (min 6 characters)</label>
+            <input type="password" id="password" name="password" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+    <div class="links">
+        <p>Already have an account? <a href="/login.html">Login here</a></p>
+    </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script>
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        const errorBox = document.getElementById('error-message-box');
+        errorBox.style.display = 'none';
+
+        try {
+            const response = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                showMessage('Registration successful! Please login.', 'success');
+                // Redirect to login page
+                setTimeout(() => {
+                    window.location.href = '/login.html';
+                }, 2000);
+            } else {
+                const errorText = await response.text();
+                errorBox.textContent = errorText;
+                errorBox.style.display = 'block';
+            }
+        } catch (error) {
+            errorBox.textContent = 'An error occurred. Please try again.';
+            errorBox.style.display = 'block';
+        }
+    });
+</script>
+</body>
+</html>

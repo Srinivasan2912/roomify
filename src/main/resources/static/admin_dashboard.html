@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Roomify</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Roomify (Admin)</a>
+    <ul class="nav-links" id="user-links">
+        <li><a href="/admin_dashboard.html">Dashboard</a></li>
+        <li><a href="/manage_rooms.html">Manage Rooms</a></li>
+        <li><a href="/manage_bookings.html">Manage Bookings</a></li>
+        <li><a href="#" id="logout-link" class="btn btn-danger">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="dashboard-container">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, Admin. Use the navigation links above to manage the hotel.</p>
+
+        <div class="dashboard-nav">
+            <a href="/manage_rooms.html" class="btn btn-primary">Manage Rooms</a>
+            <a href="/manage_bookings.html" class="btn btn-secondary">Manage Bookings</a>
+        </div>
+
+        <h2>Quick Stats</h2>
+        <p>This area can be expanded to show total rooms, total bookings, etc.</p>
+    </div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

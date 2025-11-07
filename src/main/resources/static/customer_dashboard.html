@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - Roomify</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Roomify</a>
+    <ul class="nav-links" id="user-links">
+        <li><a href="/rooms.html">View Rooms</a></li>
+        <li><a href="/customer_dashboard.html">My Dashboard</a></li>
+        <li><a href="#" id="logout-link" class="btn btn-danger">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="dashboard-container">
+        <h1>My Bookings</h1>
+        <div id="bookings-table-container">
+            <p>Loading your bookings...</p>
+            <!-- Table will be inserted here -->
+        </div>
+    </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/customer.js"></script>
+</body>
+</html>
